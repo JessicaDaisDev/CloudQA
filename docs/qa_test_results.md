@@ -41,10 +41,36 @@
 Added a List All Defects feature to allow users to locate
 defect IDs without searching previous terminal output.
 
+## Data Persistence Testing
+
+Objective: Verify that defect records survive container removal and recreation.
+
+### Test Procedure
+
+1. Create the CloudQADefects table.
+2. Create a test defect.
+3. Verify the defect ID and record details.
+4. Stop and remove the Docker container.
+5. Recreate and start the container.
+6. Verify the table and existing defect without recreating either.
+
+### Results
+
+| Validation | Result |
+|---|---|
+| Database connectivity | PASS |
+| Table persistence | PASS |
+| Defect count unchanged | PASS |
+| Defect ID unchanged | PASS |
+| Title, severity and status unchanged | PASS |
+
+Overall Result: PASS
+
+Persistent storage was implemented using a Docker bind mount and DynamoDB Local's database path configuration.
+
 ## Remaining Work
 
 - Additional input validation and negative testing
-- Persistent database storage
 - Automated test suites
 - API integration
 - AWS deployment
