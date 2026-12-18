@@ -68,6 +68,33 @@ Overall Result: PASS
 
 Persistent storage was implemented using a Docker bind mount and DynamoDB Local's database path configuration.
 
+## Command-Line Interface Integration Testing
+
+Objective: Verify that the interactive menu correctly integrates all CRUD operations and handles invalid user input.
+
+| Test Scenario | Result |
+|---|---|
+| Launch application | PASS |
+| Create defect | PASS |
+| List defects | PASS |
+| Retrieve existing defect | PASS |
+| Update defect status | PASS |
+| Preserve unchanged fields during update | PASS |
+| Confirm defect deletion | PASS |
+| Retrieve deleted defect | PASS |
+| Reject invalid menu selection | PASS |
+| Reject invalid severity | PASS |
+| Preserve database integrity after invalid input | PASS |
+| Return to menu after operations | PASS |
+| Exit application gracefully | PASS |
+| Deletion Cancellation Test | PASS |
+
+
+Overall Result: PASS
+
+The interactive CLI successfully integrates existing database
+functions into a single application.
+
 ## Remaining Work
 
 - Additional input validation and negative testing
