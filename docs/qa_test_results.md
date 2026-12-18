@@ -1,0 +1,51 @@
+# CloudQA - Manual Test Results
+
+## Test Environment
+
+- GitHub Codespaces
+- Python and Boto3
+- Docker and DynamoDB Local
+- Test date: December 18, 2026
+
+## Functional Test Results
+
+| Test ID | Description | Result |
+|---|---|---|
+| TC-001 | Database connectivity | PASS |
+| TC-002 | Create database table | PASS |
+| TC-003 | Create defect report | PASS |
+| TC-004 | Retrieve existing defect | PASS |
+| TC-005 | Retrieve nonexistent defect | PASS |
+| TC-006 | Retrieve with empty ID | FAIL - Fixed and retested |
+| TC-007 | List existing defects | PASS |
+| TC-008 | Update defect status | PASS |
+| TC-009 | Update nonexistent defect | PASS |
+| TC-010 | Delete nonexistent defect | PASS |
+| TC-011 | Delete existing defect | PASS |
+| TC-012 | Verify deleted record is removed | PASS |
+
+## Defect Report: BUG-001
+
+- Title: Empty defect ID causes unhandled exception
+- Requirements: FR-005 and FR-006
+- Expected: User-friendly validation message
+- Actual: DynamoDB ValidationException
+- Root cause: Missing input validation before database request
+- Resolution: Added input validation and exception handling
+- Retest: PASS
+- Regression tests: PASS
+- Status: Resolved
+
+## Usability Improvement
+
+Added a List All Defects feature to allow users to locate
+defect IDs without searching previous terminal output.
+
+## Remaining Work
+
+- Additional input validation and negative testing
+- Persistent database storage
+- Automated test suites
+- API integration
+- AWS deployment
+- CI/CD integration
