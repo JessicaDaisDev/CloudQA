@@ -116,9 +116,39 @@ Regression Testing: 14 of 14 existing automated tests passed.
 
 Overall Result: PASS
 
+## Automated API Testing
+
+Tools: pytest, FastAPI TestClient and HTTPX2
+
+| Test Scenario | Result |
+|---|---|
+| API health check | PASS |
+| Complete CRUD lifecycle | PASS |
+| Invalid severity | PASS |
+| Missing title | PASS |
+| Empty title | PASS |
+| Missing description | PASS |
+| Nonexistent defect operations | PASS |
+| Invalid status update | PASS |
+
+### Full Regression Suite
+
+| Test Category | Passed | Total |
+|---|---:|---:|
+| Unit tests | 8 | 8 |
+| Database integration tests | 6 | 6 |
+| API tests | 8 | 8 |
+| Total | 22 | 22 |
+
+Overall Result: PASS
+
+Shared pytest fixtures provide isolated test tables
+and automated cleanup. API requests are tested
+in-process using FastAPI TestClient.
+
+
 ## Remaining Work
 
 - Additional input validation and negative testing
-- Automated API testing
 - AWS deployment
 - CI/CD integration
