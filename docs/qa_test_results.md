@@ -95,10 +95,30 @@ Overall Result: PASS
 The interactive CLI successfully integrates existing database
 functions into a single application.
 
+## REST API Functional Testing
+
+Tools: FastAPI, Uvicorn, curl and DynamoDB Local
+
+| Test Scenario | Observed Result | Status |
+|---|---|---|
+| API health check | 200 OK | PASS |
+| List defects | 200 OK | PASS |
+| Retrieve existing defect | 200 OK | PASS |
+| Retrieve nonexistent defect | 404 Not Found | PASS |
+| Create defect | New record created | PASS |
+| Submit invalid severity | Validation error | PASS |
+| Update defect status | 200 OK | PASS |
+| Delete defect | 204 No Content | PASS |
+| Retrieve deleted defect | 404 Not Found | PASS |
+| Preserve existing database records | Original record unchanged | PASS |
+
+Regression Testing: 14 of 14 existing automated tests passed.
+
+Overall Result: PASS
+
 ## Remaining Work
 
 - Additional input validation and negative testing
-- Automated test suites
-- API integration
+- Automated API testing
 - AWS deployment
 - CI/CD integration
