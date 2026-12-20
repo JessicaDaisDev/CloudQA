@@ -1,4 +1,4 @@
-# CloudQA - Manual Test Results
+# CloudQA - QA Test Results
 
 ## Test Environment
 
@@ -147,8 +147,31 @@ and automated cleanup. API requests are tested
 in-process using FastAPI TestClient.
 
 
+## Continuous Integration Testing
+
+- Test date: December 20, 2026
+- Platform: GitHub Actions
+- Runner: Ubuntu 24.04
+- Python version: 3.14.2
+
+| Workflow Run | Result | Details |
+|---|---|---|
+| Run #1 | FAIL | Python version unavailable on Ubuntu 26.04 runner |
+| Run #2 | PASS | All 22 automated tests passed |
+
+### CI Incident: CI-001
+
+- Title: Python version incompatible with default CI runner
+- Root cause: The requested Python build was unavailable for Ubuntu 26.04
+- Resolution: Pinned the CI runner to Ubuntu 24.04
+- Retest: PASS
+- Regression tests: 22 of 22 passed
+- Test execution time: 0.91 seconds
+- Total successful workflow duration: 45 seconds
+- Status: Resolved
+
 ## Remaining Work
 
-- Additional input validation and negative testing
-- AWS deployment
-- CI/CD integration
+- AWS cloud deployment
+- Continuous delivery or deployment automation
+- Continued expansion of test coverage
